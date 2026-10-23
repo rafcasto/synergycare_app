@@ -22,9 +22,19 @@ export default function Hero({
   return (
     <header className="bg-sampaguita px-5 pb-16 pt-8 md:pb-24 md:pt-12">
       <div className="mx-auto w-full max-w-[1120px]">
-        <p className="t-h3 mb-10 md:mb-14" style={{ color: "var(--color-teal-700)" }}>
-          SynergyCare
-        </p>
+        <div className="mb-10 flex items-center justify-between gap-4 md:mb-14">
+          <p className="t-h3" style={{ color: "var(--color-teal-700)" }}>
+            SynergyCare
+          </p>
+          <a
+            href="https://app.synergycare.co.nz"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-[12px] border-2 border-teal-700 px-5 py-2 text-[15px] font-semibold text-teal-700 transition-colors duration-200 ease-out hover:bg-teal-100"
+          >
+            Member Login
+          </a>
+        </div>
 
         <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14">
           <div className="max-w-[720px]">
