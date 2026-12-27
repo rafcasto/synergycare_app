@@ -6,6 +6,7 @@ import Hero from "@/components/Hero";
 import EoiForm from "@/components/EoiForm";
 import CardSection from "@/components/CardSection";
 import FormattedText from "@/components/FormattedText";
+import PaymentCalculator from "@/components/PaymentCalculator";
 
 const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "rafael@digitalpathways.io";
 
@@ -176,6 +177,53 @@ export default async function Page() {
 
         {c.pricing.footnote && (
           <p className="t-small mt-8 max-w-[65ch] text-gray-600">{c.pricing.footnote}</p>
+        )}
+      </Section>
+
+      {/* --- Flexible payments --------------------------------------------- */}
+      <Section id="payment-calculator" tone="sampaguita">
+        {c.calculator.badge && (
+          <div className="mb-4">
+            <Badge>{c.calculator.badge}</Badge>
+          </div>
+        )}
+        {c.calculator.eyebrow && (
+          <p className="t-body-lg mb-2 font-bold text-teal-700">{c.calculator.eyebrow}</p>
+        )}
+        <SectionTitle>{c.calculator.title}</SectionTitle>
+        {c.calculator.lead && (
+          <p className="t-body-lg mt-4 max-w-[65ch] font-bold text-ink">{c.calculator.lead}</p>
+        )}
+        <p className="t-body mt-3 max-w-[65ch] text-gray-600">{c.calculator.intro}</p>
+
+        {c.calculator.benefits.length > 0 && (
+          <ul className="mt-6 grid gap-3 md:grid-cols-3 md:gap-6">
+            {c.calculator.benefits.map((benefit, i) => (
+              <li key={`${benefit}-${i}`} className="t-body-lg flex gap-3 font-bold text-ink">
+                <span aria-hidden="true" className="text-teal-700">
+                  ✓
+                </span>
+                <span>{benefit}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="mt-8">
+          <PaymentCalculator
+            ctaLabel={c.calculator.ctaLabel}
+            membership={[
+              c.pricing.member.pricePrefix,
+              c.pricing.member.price,
+              c.pricing.member.priceSuffix,
+            ]
+              .filter(Boolean)
+              .join(" ")}
+          />
+        </div>
+
+        {c.calculator.terms && (
+          <p className="t-small mt-6 max-w-[80ch] text-gray-600">{c.calculator.terms}</p>
         )}
       </Section>
 

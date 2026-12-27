@@ -50,6 +50,16 @@ export type SiteContent = {
     };
     footnote: string;
   };
+  calculator: {
+    badge: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    intro: string;
+    benefits: string[];
+    ctaLabel: string;
+    terms: string;
+  };
   services: { title: string; items: Pair[] };
   trust: {
     title: string;
@@ -174,6 +184,22 @@ export const DEFAULT_CONTENT: SiteContent = {
       ctaLabel: "Book a single service",
     },
     footnote: "Free to register. Founding families get priority access and founding pricing.",
+  },
+  calculator: {
+    badge: "For members",
+    eyebrow: "Need a little help with your loved ones' care?",
+    title: "Flexible Healthcare Payments",
+    lead: "Cut down on sending money overseas again and again, and spread the cost instead of finding it all from one paycheck.",
+    intro:
+      "Members can pay for medication, laboratory tests and healthcare services in stages: at least 60% first, then the rest in 2 fortnightly payments. Enter the cost to see your payments.",
+    benefits: [
+      "Save on repeated remittance and bank fees",
+      "Save your parents trips to the local bank",
+      "Continuous health care for both your loved ones",
+    ],
+    ctaLabel: "Become a member",
+    terms:
+      "This is an estimate, not a quote. Healthcare costs above your membership's yearly Care Allowance, and transaction fees, are separate from membership fees. Full payment is required before purchases are processed. Eligibility, availability, cancellation and refund terms apply.",
   },
   services: {
     title: "Other Services",

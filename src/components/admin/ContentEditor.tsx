@@ -6,13 +6,14 @@ import { Plus, Trash2 } from "lucide-react";
 import type { Faq, Pair, Service, SiteContent } from "@/lib/content";
 import { Panel } from "./AdminUI";
 
-type Section = "hero" | "problem" | "how" | "pricing" | "services" | "trust" | "card" | "form" | "faq" | "footer" | "seo";
+type Section = "hero" | "problem" | "how" | "pricing" | "calculator" | "services" | "trust" | "card" | "form" | "faq" | "footer" | "seo";
 
 const SECTIONS: { id: Section; label: string; blurb: string }[] = [
   { id: "hero", label: "Hero", blurb: "The first thing a visitor reads, including both A/B headlines." },
   { id: "problem", label: "Sounds familiar?", blurb: "The three recognisable moments, and the brand thesis." },
   { id: "how", label: "How it works", blurb: "The three steps and the coverage note." },
   { id: "pricing", label: "Pricing", blurb: "The two ways to care: membership and pay as you go." },
+  { id: "calculator", label: "Flexible payments", blurb: "The payment calculator under the pricing cards. The membership price it mentions comes from Pricing." },
   { id: "services", label: "Other services", blurb: "Extra services shown under the packages, such as transport and mobility aids." },
   { id: "trust", label: "Why trust us", blurb: "Founder story and how-we-work promises." },
   { id: "card", label: "Membership card", blurb: "The cross-border healthcare headline and tagline around the card. Upload the card artwork under Images." },
@@ -256,6 +257,26 @@ export default function ContentEditor({
                 onChange={(v) => patch("pricing", { footnote: v })}
                 multiline
               />
+            </Fields>
+          )}
+
+          {section === "calculator" && (
+            <Fields>
+              <Text label="Badge" hint="Leave blank to hide it." value={content.calculator.badge} onChange={(v) => patch("calculator", { badge: v })} />
+              <Text label="Line above the title" hint="Leave blank to hide it." value={content.calculator.eyebrow} onChange={(v) => patch("calculator", { eyebrow: v })} />
+              <Text label="Section title" value={content.calculator.title} onChange={(v) => patch("calculator", { title: v })} />
+              <Text label="Lead sentence" hint="Leave blank to hide it." value={content.calculator.lead} onChange={(v) => patch("calculator", { lead: v })} multiline />
+              <Text
+                label="Intro"
+                hint="Only the words change here. The calculator itself always uses a 60% minimum and 2 fortnightly payments."
+                value={content.calculator.intro}
+                onChange={(v) => patch("calculator", { intro: v })}
+                multiline
+              />
+              <StringList label="Benefits" items={content.calculator.benefits} onChange={(benefits) => patch("calculator", { benefits })} />
+
+              <Text label="Button label" value={content.calculator.ctaLabel} onChange={(v) => patch("calculator", { ctaLabel: v })} />
+              <Text label="Terms" hint="Leave blank to hide them." value={content.calculator.terms} onChange={(v) => patch("calculator", { terms: v })} multiline />
             </Fields>
           )}
 
