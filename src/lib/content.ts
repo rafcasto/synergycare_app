@@ -9,7 +9,6 @@
 
 export type Pair = { title: string; body: string };
 export type Faq = { q: string; a: string };
-export type Service = { name: string; price: string };
 
 export type SiteContent = {
   hero: {
@@ -27,7 +26,6 @@ export type SiteContent = {
     intro: string;
     member: {
       badge: string;
-      eyebrow: string;
       name: string;
       description: string;
       pricePrefix: string;
@@ -35,17 +33,6 @@ export type SiteContent = {
       priceSuffix: string;
       includedTitle: string;
       features: string[];
-      ctaLabel: string;
-    };
-    payg: {
-      eyebrow: string;
-      name: string;
-      description: string;
-      price: string;
-      priceSuffix: string;
-      servicesTitle: string;
-      services: Service[];
-      note: string;
       ctaLabel: string;
     };
     footnote: string;
@@ -140,15 +127,13 @@ export const DEFAULT_CONTENT: SiteContent = {
     note: "Works anywhere in the Philippines we can verify quality providers — we'll confirm coverage for your family's location when you register.",
   },
   pricing: {
-    title: "Two ways to care for your parents",
-    intro:
-      "Become a member for ongoing, coordinated care, or pay as you go and book one service at a time.",
+    title: "Ongoing care for your parents",
+    intro: "Become a member for ongoing, coordinated care, for one fortnightly fee.",
     member: {
       badge: "Best for ongoing care",
-      eyebrow: "Option 1",
       name: "Become a member",
       description:
-        "A dedicated coordinator and a care routine for both parents, for one fortnightly fee.",
+        "A dedicated coordinator and a care routine for both parents.",
       pricePrefix: "From",
       price: "$39.99",
       priceSuffix: "/ fortnight",
@@ -163,25 +148,6 @@ export const DEFAULT_CONTENT: SiteContent = {
         "Care Package, Care Wallet and Overseas Care Card for your parents",
       ],
       ctaLabel: "Book a call with us",
-    },
-    payg: {
-      eyebrow: "Option 2",
-      name: "Pay as you go",
-      description:
-        "No membership fee. Book one service when your parents need it and pay only for that service.",
-      price: "$0",
-      priceSuffix: "membership fee",
-      servicesTitle: "Price per service, in NZD",
-      services: [
-        { name: "Online consultation, general doctor", price: "$30 each" },
-        { name: "Specialist consultation", price: "$55 each" },
-        { name: "Appointment companion", price: "$80 per visit" },
-        { name: "Laboratory tests", price: "Test cost + $20" },
-        { name: "Imaging and ultrasound", price: "Scan cost + $30" },
-        { name: "Medication and pharmacy", price: "Medicine cost + $10" },
-      ],
-      note: "A dedicated coordinator, Care Package, Care Wallet and Overseas Care Card are for members only.",
-      ctaLabel: "Book a single service",
     },
     footnote: "Free to register. Founding families get priority access and founding pricing.",
   },

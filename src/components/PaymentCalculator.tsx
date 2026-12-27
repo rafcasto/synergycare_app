@@ -142,7 +142,8 @@ export default function PaymentCalculator({
           Plus your membership{membership ? `: ${membership}` : ""}.
         </p>
         <p className="t-body mt-2 font-bold text-white">
-          Our service fee is already included in your membership.
+          Your membership already covers our service fee. The {PAYMENT_PLAN.feePercent}% transaction
+          fee only applies when you pay in stages.
         </p>
 
         <a
