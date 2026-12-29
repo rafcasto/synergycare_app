@@ -53,6 +53,7 @@ export async function POST(request: Request) {
   const email = clean(body.email, 200).toLowerCase();
   const mobile = clean(body.mobile, 40);
   const worry_text = clean(body.worry_text, 2000);
+  const package_summary = clean(body.package_summary, 1000);
 
   if (!first_name) {
     return NextResponse.json({ error: "Please tell us your first name." }, { status: 400 });
@@ -74,6 +75,7 @@ export async function POST(request: Request) {
     email,
     mobile,
     worry_text,
+    package_summary,
     ...answers,
     score,
     headline_variant,

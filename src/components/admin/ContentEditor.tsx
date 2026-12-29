@@ -6,14 +6,14 @@ import { Plus, Trash2 } from "lucide-react";
 import type { Faq, Pair, SiteContent } from "@/lib/content";
 import { Panel } from "./AdminUI";
 
-type Section = "hero" | "problem" | "how" | "pricing" | "calculator" | "services" | "trust" | "card" | "form" | "faq" | "footer" | "seo";
+type Section = "hero" | "problem" | "how" | "packageBuilder" | "calculator" | "services" | "trust" | "card" | "form" | "faq" | "footer" | "seo";
 
 const SECTIONS: { id: Section; label: string; blurb: string }[] = [
   { id: "hero", label: "Hero", blurb: "The first thing a visitor reads, including both A/B headlines." },
   { id: "problem", label: "Sounds familiar?", blurb: "The three recognisable moments, and the brand thesis." },
   { id: "how", label: "How it works", blurb: "The three steps and the coverage note." },
-  { id: "pricing", label: "Pricing", blurb: "The membership card: price, what is included and the button." },
-  { id: "calculator", label: "Flexible payments", blurb: "The payment calculator under the membership card. The membership price it mentions comes from Pricing." },
+  { id: "packageBuilder", label: "Package builder", blurb: "The membership card, PhilHealth and microinsurance choices, and the fortnightly total." },
+  { id: "calculator", label: "Flexible payments", blurb: "The payment calculator under the membership card. The membership price it mentions comes from Package builder." },
   { id: "services", label: "Other services", blurb: "Extra services shown under the packages, such as transport and mobility aids." },
   { id: "trust", label: "Why trust us", blurb: "Founder story and how-we-work promises." },
   { id: "card", label: "Membership card", blurb: "The cross-border healthcare headline and tagline around the card. Upload the card artwork under Images." },
@@ -50,12 +50,21 @@ export default function ContentEditor({
     []
   );
 
-  const patchMember = useCallback(
-    (value: Partial<SiteContent["pricing"]["member"]>) =>
+  /** The same, for one group inside the package builder. */
+  const patchPackage = useCallback(
+    <K extends "member" | "philHealth" | "insurance" | "about">(
+      key: K,
+      value: Partial<SiteContent["packageBuilder"][K]>
+    ) => {
       setContent((prev) => ({
         ...prev,
-        pricing: { ...prev.pricing, member: { ...prev.pricing.member, ...value } },
-      })),
+        packageBuilder: {
+          ...prev.packageBuilder,
+          [key]: { ...prev.packageBuilder[key], ...value },
+        },
+      }));
+      setStatus("idle");
+    },
     []
   );
 
@@ -200,30 +209,54 @@ export default function ContentEditor({
             </Fields>
           )}
 
-          {section === "pricing" && (
+          {section === "packageBuilder" && (
             <Fields>
-              <Text label="Section title" value={content.pricing.title} onChange={(v) => patch("pricing", { title: v })} />
-              <Text label="Intro" value={content.pricing.intro} onChange={(v) => patch("pricing", { intro: v })} multiline />
+              <Text label="Section title" value={content.packageBuilder.title} onChange={(v) => patch("packageBuilder", { title: v })} />
+              <Text label="Intro" value={content.packageBuilder.intro} onChange={(v) => patch("packageBuilder", { intro: v })} multiline />
+              <Text label="Small note under the intro" hint="Leave blank to hide it." value={content.packageBuilder.previewNote} onChange={(v) => patch("packageBuilder", { previewNote: v })} />
 
               <Group title="Membership card">
-                <Text label="Badge" hint="Leave blank to hide it." value={content.pricing.member.badge} onChange={(v) => patchMember({ badge: v })} />
-                <Text label="Name" value={content.pricing.member.name} onChange={(v) => patchMember({ name: v })} />
-                <Text label="Description" value={content.pricing.member.description} onChange={(v) => patchMember({ description: v })} multiline />
-                <Text label="Price prefix" hint="e.g. “From”. Leave blank to hide." value={content.pricing.member.pricePrefix} onChange={(v) => patchMember({ pricePrefix: v })} />
-                <Text label="Price" value={content.pricing.member.price} onChange={(v) => patchMember({ price: v })} />
-                <Text label="Price suffix" hint="e.g. “/ fortnight”." value={content.pricing.member.priceSuffix} onChange={(v) => patchMember({ priceSuffix: v })} />
-                <Text label="Included heading" value={content.pricing.member.includedTitle} onChange={(v) => patchMember({ includedTitle: v })} />
-                <StringList label="Included features" items={content.pricing.member.features} onChange={(features) => patchMember({ features })} />
-                <Text label="Button label" value={content.pricing.member.ctaLabel} onChange={(v) => patchMember({ ctaLabel: v })} />
+                <Text label="Badge" hint="Leave blank to hide it." value={content.packageBuilder.member.badge} onChange={(v) => patchPackage("member", { badge: v })} />
+                <Text label="Name" value={content.packageBuilder.member.name} onChange={(v) => patchPackage("member", { name: v })} />
+                <Text label="Description" value={content.packageBuilder.member.description} onChange={(v) => patchPackage("member", { description: v })} multiline />
+                <Text label="Price" hint="e.g. “NZ$45”. The builder reads the number from here to work out the total." value={content.packageBuilder.member.price} onChange={(v) => patchPackage("member", { price: v })} />
+                <Text label="Price suffix" hint="e.g. “/ fortnight”. The builder always totals per fortnight." value={content.packageBuilder.member.priceSuffix} onChange={(v) => patchPackage("member", { priceSuffix: v })} />
+                <Text label="Care Allowance label" value={content.packageBuilder.member.allowanceLabel} onChange={(v) => patchPackage("member", { allowanceLabel: v })} />
+                <Text label="Care Allowance" value={content.packageBuilder.member.allowance} onChange={(v) => patchPackage("member", { allowance: v })} />
+                <Text label="Included heading" value={content.packageBuilder.member.includedTitle} onChange={(v) => patchPackage("member", { includedTitle: v })} />
+                <StringList label="Included features" items={content.packageBuilder.member.features} onChange={(features) => patchPackage("member", { features })} />
+                <Text label="Button label" value={content.packageBuilder.member.ctaLabel} onChange={(v) => patchPackage("member", { ctaLabel: v })} />
+                <Text label="Disclaimer" hint="Leave blank to hide it." value={content.packageBuilder.member.disclaimer} onChange={(v) => patchPackage("member", { disclaimer: v })} multiline />
               </Group>
 
-              <Text
-                label="Footnote"
-                hint="Leave blank to hide it."
-                value={content.pricing.footnote}
-                onChange={(v) => patch("pricing", { footnote: v })}
-                multiline
-              />
+              <Group title="PhilHealth">
+                <Text label="Intro" hint="Only the words change here. The amounts used in the sums are set in code." value={content.packageBuilder.philHealth.intro} onChange={(v) => patchPackage("philHealth", { intro: v })} multiline />
+                <Text label="Note" hint="Only the words change here. The amounts used in the sums are set in code." value={content.packageBuilder.philHealth.note} onChange={(v) => patchPackage("philHealth", { note: v })} multiline />
+              </Group>
+
+              <Group title="Microinsurance">
+                <Text label="Intro" value={content.packageBuilder.insurance.intro} onChange={(v) => patchPackage("insurance", { intro: v })} multiline />
+                <Text label="Note" value={content.packageBuilder.insurance.note} onChange={(v) => patchPackage("insurance", { note: v })} multiline />
+              </Group>
+
+              <Text label="Footnote" hint="Only the words change here. The amounts used in the sums are set in code." value={content.packageBuilder.footnote} onChange={(v) => patch("packageBuilder", { footnote: v })} multiline />
+
+              <Group title="What SynergyCare is, and is not">
+                <Text label="Title" value={content.packageBuilder.about.title} onChange={(v) => patchPackage("about", { title: v })} />
+                <Text label="Intro" value={content.packageBuilder.about.intro} onChange={(v) => patchPackage("about", { intro: v })} multiline />
+                <ListEditor<Pair>
+                  label="Statements"
+                  items={content.packageBuilder.about.items}
+                  blank={{ title: "", body: "" }}
+                  onChange={(items) => patchPackage("about", { items })}
+                  render={(item, update) => (
+                    <>
+                      <Text label="Bold opening" value={item.title} onChange={(v) => update({ title: v })} />
+                      <Text label="Text" value={item.body} onChange={(v) => update({ body: v })} multiline />
+                    </>
+                  )}
+                />
+              </Group>
             </Fields>
           )}
 

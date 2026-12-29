@@ -5,6 +5,7 @@ import { Check, ArrowLeft, Copy } from "lucide-react";
 import { QUESTIONS, type QuestionId } from "@/lib/questions";
 import { captureUtm, resolveVariant, type Utm } from "@/lib/attribution";
 import { track } from "@/lib/firebase-client";
+import { attachPackage, useAttachedPackage } from "@/lib/package-store";
 import { CtaButton } from "./ui";
 import type { SiteContent } from "@/lib/content";
 
@@ -28,7 +29,14 @@ export default function EoiForm({ content }: { content: SiteContent["form"] }) {
   const [submitError, setSubmitError] = useState("");
   const [utm, setUtm] = useState<Utm>({});
 
+  const packageSummary = useAttachedPackage();
+
   useEffect(() => setUtm(captureUtm()), []);
+
+  // A package chosen after registering needs the form back, so it can be sent.
+  useEffect(() => {
+    if (packageSummary) setStep((prev) => (prev === "done" ? 1 : prev));
+  }, [packageSummary]);
 
   const unanswered = useMemo(
     () => QUESTIONS.filter((q) => !answers[q.id]).map((q) => q.id),
@@ -76,6 +84,7 @@ export default function EoiForm({ content }: { content: SiteContent["form"] }) {
           email: email.trim(),
           mobile: mobile.trim(),
           worry_text: worry.trim(),
+          package_summary: packageSummary ?? "",
           answers,
           headline_variant: resolveVariant(),
           ...utm,
@@ -88,6 +97,7 @@ export default function EoiForm({ content }: { content: SiteContent["form"] }) {
       }
 
       track("form_submit", { headline_variant: resolveVariant(), ...utm });
+      attachPackage(null);
       setStep("done");
       document.getElementById("eoi-form")?.scrollIntoView({ block: "start" });
     } catch (error) {
@@ -115,6 +125,27 @@ export default function EoiForm({ content }: { content: SiteContent["form"] }) {
           <p className="t-body mt-2 max-w-[52ch] text-gray-600">{content.subtitle}</p>
         </div>
         <span className="t-small shrink-0 text-gray-600">{step} of 2</span>
+      </div>
+
+      <div role="status">
+        {packageSummary && (
+          <div className="mb-6 rounded-[12px] bg-teal-100 p-4 text-ink">
+            <div className="flex items-baseline justify-between gap-4">
+              <h3 className="t-body font-semibold">Your package</h3>
+              <button
+                type="button"
+                onClick={() => attachPackage(null)}
+                className="t-small cursor-pointer text-teal-700 underline"
+              >
+                Remove
+              </button>
+            </div>
+            <p className="t-small mt-2 whitespace-pre-line">{packageSummary}</p>
+            <p className="t-small mt-3 font-medium">
+              We&apos;ll receive this with your registration. No payment is taken.
+            </p>
+          </div>
+        )}
       </div>
 
       <form onSubmit={handleSubmit} noValidate>
