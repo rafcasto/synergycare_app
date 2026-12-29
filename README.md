@@ -141,7 +141,7 @@ save. A failed send never fails the registration.
 Document ID is the email address, so a resubmission updates rather than
 duplicating.
 
-`first_name`, `email`, `mobile`, `worry_text`, `q1_region`, `q2_for_whom`,
+`first_name`, `email`, `mobile`, `worry_text`, `package_summary`, `q1_region`, `q2_for_whom`,
 `q3_age`, `q4_location`, `q5_medical_remit`, `q6_budget`, `q7_commitment`,
 `score`, `tags[]`, `headline_variant`, `utm_source`, `utm_medium`,
 `utm_campaign`, `referrer`, `created_at`, `updated_at`, `resubmissions`.

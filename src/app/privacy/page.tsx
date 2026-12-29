@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       </a>
 
       <h1 className="t-h2 mt-6 text-ink">Privacy policy</h1>
-      <p className="t-small mt-2 text-gray-600">Last updated: 18 August 2026</p>
+      <p className="t-small mt-2 text-gray-600">Last updated: 29 December 2026</p>
 
       <div className="mt-8 space-y-8">
         <section>
@@ -24,8 +24,8 @@ export default function PrivacyPage() {
           <p className="t-body mt-2 text-gray-600">
             When you register your interest we collect your first name, email
             address, and — if you choose to give it — your mobile number. We also
-            collect the answers you give in the registration questionnaire, and
-            basic information about how you found the page (referring site and
+            collect the answers you give in the registration questionnaire, the
+            healthcare package you built if you choose to send it, and basic information about how you found the page (referring site and
             campaign tags).
           </p>
         </section>

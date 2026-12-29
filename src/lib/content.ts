@@ -21,21 +21,31 @@ export type SiteContent = {
   };
   problem: { title: string; cards: Pair[]; thesis: string };
   how: { title: string; steps: Pair[]; note: string };
-  pricing: {
+  /**
+   * Was `pricing`. It has its own key so copy saved in the CMS for the old
+   * pricing section cannot override this one.
+   */
+  packageBuilder: {
     title: string;
     intro: string;
+    previewNote: string;
     member: {
       badge: string;
       name: string;
       description: string;
-      pricePrefix: string;
       price: string;
       priceSuffix: string;
+      allowanceLabel: string;
+      allowance: string;
       includedTitle: string;
       features: string[];
       ctaLabel: string;
+      disclaimer: string;
     };
+    philHealth: { intro: string; note: string };
+    insurance: { intro: string; note: string };
     footnote: string;
+    about: { title: string; intro: string; items: Pair[] };
   };
   calculator: {
     badge: string;
@@ -126,30 +136,59 @@ export const DEFAULT_CONTENT: SiteContent = {
     ],
     note: "Works anywhere in the Philippines we can verify quality providers — we'll confirm coverage for your family's location when you register.",
   },
-  pricing: {
-    title: "Ongoing care for your parents",
-    intro: "Become a member for ongoing, coordinated care, for one fortnightly fee.",
+  packageBuilder: {
+    title: "Build your parents' healthcare package",
+    intro:
+      "Start with membership, then add what they need. Everything is shown before you pay.",
+    previewNote: "Preview with example choices. No payment is taken.",
     member: {
       badge: "Best for ongoing care",
       name: "Become a member",
       description:
-        "A dedicated coordinator and a care routine for both parents.",
-      pricePrefix: "From",
-      price: "$39.99",
+        "One coordinator and one care routine for both parents. Nationwide service.",
+      price: "NZ$45",
       priceSuffix: "/ fortnight",
-      includedTitle: "Included in your membership",
+      allowanceLabel: "Care Allowance included",
+      allowance: "Starts with ₱12,000 a year",
+      includedTitle: "Included with membership",
       features: [
-        "Dedicated Family Care Coordinator",
-        "Doctor and specialist visits, online or in person",
-        "Medication and pharmacy support",
-        "Laboratory tests, imaging and follow-ups",
-        "Appointment companions and transport",
-        "Digital Care Record, with care and progress notes",
-        "Care Package, Care Wallet and Overseas Care Card for your parents",
+        "Your own Family Care Coordinator",
+        "Health portal and Overseas Care Card",
+        "Healthcare Package (lab tests, medicines and doctors)",
+        "Healthcare expense monitoring, with a receipt for every cost",
+        "PhilHealth support and contributions, up to ₱500 a month per family",
       ],
-      ctaLabel: "Book a call with us",
+      ctaLabel: "Talk to us",
+      disclaimer:
+        "Not insurance. Not affiliated with PhilHealth or any government agency.",
     },
-    footnote: "Free to register. Founding families get priority access and founding pricing.",
+    philHealth: {
+      intro:
+        "Included in membership: help with records, plus contributions up to ₱500 a month per family. You pay only the amount above that.",
+      note: "Based on the 2026 rate: 5% of declared income, from ₱500 to ₱5,000 a month. PhilHealth decides eligibility and the final amount. SynergyCare is independent and is not affiliated with PhilHealth.",
+    },
+    insurance: {
+      intro:
+        "Not included in your membership. It is an optional extra that you pay for separately.",
+      note: "Cover would come from a licensed Philippine insurer, which sets the price, age limits and terms. You pay nothing until you accept its quote. SynergyCare is not an insurer.",
+    },
+    footnote:
+      "Pesos are converted at ₱34 to NZ$1. PhilHealth contributions above the included amount are spread over 26 fortnights. In an emergency, go to the nearest hospital.",
+    about: {
+      title: "What SynergyCare is, and is not",
+      intro:
+        "SynergyCare is a private company that helps families arrange and pay for care in the Philippines.",
+      items: [
+        {
+          title: "We are not an insurer or HMO.",
+          body: "Membership and the Care Allowance are not insurance. Any microinsurance is a separate contract between you and a licensed insurer, which decides cover and claims.",
+        },
+        {
+          title: "We are not part of any government.",
+          body: "SynergyCare is not affiliated with, endorsed by or acting for PhilHealth or any government agency. PhilHealth contributions are made to PhilHealth, which decides membership and benefits. You can also deal with PhilHealth directly.",
+        },
+      ],
+    },
   },
   calculator: {
     badge: "For members",

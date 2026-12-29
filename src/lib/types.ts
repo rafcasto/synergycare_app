@@ -10,6 +10,7 @@ export type EoiPayload = {
   email: string;
   mobile: string;
   worry_text?: string;
+  package_summary?: string;
   answers: Partial<Answers>;
   headline_variant: HeadlineVariant;
   utm_source?: string;

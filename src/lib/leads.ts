@@ -8,6 +8,7 @@ export type Lead = {
   email: string;
   mobile: string | null;
   worry_text: string | null;
+  package_summary: string | null;
   score: "A" | "B" | "C";
   tags: string[];
   headline_variant: "A" | "B";
@@ -48,6 +49,7 @@ export async function listLeads(): Promise<Lead[]> {
       email: d.email ?? doc.id,
       mobile: d.mobile ?? null,
       worry_text: d.worry_text ?? null,
+      package_summary: d.package_summary ?? null,
       score: d.score ?? "C",
       tags: d.tags ?? [],
       headline_variant: d.headline_variant ?? "A",
@@ -137,7 +139,7 @@ export function toCsv(leads: Lead[]): string {
     "email", "first_name", "mobile", "score", "tags", "headline_variant",
     ...QUESTIONS.map((q) => q.id),
     "worry_text", "utm_source", "utm_medium", "utm_campaign", "referrer",
-    "resubmissions", "created_at",
+    "resubmissions", "created_at", "package_summary",
   ];
 
   // Guard against CSV injection — a leading =, +, - or @ is executed by Excel.
@@ -152,7 +154,7 @@ export function toCsv(leads: Lead[]): string {
       l.email, l.first_name, l.mobile, l.score, l.tags.join(" "), l.headline_variant,
       ...QUESTIONS.map((q) => labelFor(q.id, l.answers[q.id])),
       l.worry_text, l.utm_source, l.utm_medium, l.utm_campaign, l.referrer,
-      l.resubmissions, l.created_at,
+      l.resubmissions, l.created_at, l.package_summary,
     ].map(cell).join(",")
   );
 

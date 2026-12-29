@@ -210,6 +210,13 @@ function LeadDetail({ lead, onClose }: { lead: Lead; onClose: () => void }) {
             </Row>
           )}
 
+          {lead.package_summary && (
+            <div className="rounded-[16px] bg-teal-100 p-4">
+              <dt className="t-small font-medium text-gray-600">Package they built</dt>
+              <dd className="t-body mt-2 whitespace-pre-wrap text-ink">{lead.package_summary}</dd>
+            </div>
+          )}
+
           {QUESTIONS.map((q) => (
             <Row key={q.id} term={q.label}>
               {label(q.id, lead.answers[q.id])}

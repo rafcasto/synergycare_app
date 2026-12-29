@@ -6,6 +6,7 @@ import Hero from "@/components/Hero";
 import EoiForm from "@/components/EoiForm";
 import CardSection from "@/components/CardSection";
 import FormattedText from "@/components/FormattedText";
+import PackageBuilder from "@/components/PackageBuilder";
 import PaymentCalculator from "@/components/PaymentCalculator";
 
 const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "rafael@digitalpathways.io";
@@ -67,61 +68,25 @@ export default async function Page() {
         <p className="t-small mt-8 max-w-[65ch] text-gray-600">{c.how.note}</p>
       </Section>
 
-      {/* --- Pricing ------------------------------------------------------ */}
-      <Section tone="sampaguita">
-        <SectionTitle>{c.pricing.title}</SectionTitle>
-        <p className="t-body mt-3 max-w-[65ch] text-gray-600">{c.pricing.intro}</p>
-
-        <Reveal className="relative mt-10">
-          {c.pricing.member.badge && (
-            <div className="absolute -top-3 left-6 z-10">
-              <Badge>{c.pricing.member.badge}</Badge>
-            </div>
-          )}
-          <div className="grid gap-8 rounded-[16px] bg-teal-700 p-8 text-white md:grid-cols-2 md:gap-14">
-            <div className="flex flex-col">
-              <h3 className="t-h2 text-white">{c.pricing.member.name}</h3>
-              <p className="t-body mt-3 text-teal-100">{c.pricing.member.description}</p>
-
-              <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
-                {c.pricing.member.pricePrefix && (
-                  <span className="t-body text-teal-100">{c.pricing.member.pricePrefix}</span>
-                )}
-                <span className="t-display text-white">{c.pricing.member.price}</span>
-                {c.pricing.member.priceSuffix && (
-                  <span className="t-body text-teal-100">{c.pricing.member.priceSuffix}</span>
-                )}
-              </p>
-
-              <div className="mt-auto pt-8">
-                <a
-                  href="#eoi-form"
-                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[12px] bg-white px-6 py-3 text-[16px] font-semibold text-teal-700 transition-colors duration-200 ease-out hover:bg-teal-100"
-                >
-                  {c.pricing.member.ctaLabel}
-                </a>
-              </div>
-            </div>
-
-            <div className="border-t border-white/20 pt-8 md:border-l md:border-t-0 md:pl-14 md:pt-0">
-              <p className="t-small font-semibold text-white">{c.pricing.member.includedTitle}</p>
-              <ul className="mt-4 space-y-3">
-                {c.pricing.member.features.map((item, i) => (
-                  <li key={`${item}-${i}`} className="t-body flex gap-3">
-                    <span aria-hidden="true" className="font-semibold text-gold-400">
-                      ✓
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Reveal>
-
-        {c.pricing.footnote && (
-          <p className="t-small mt-8 max-w-[65ch] text-gray-600">{c.pricing.footnote}</p>
+      {/* --- Package builder ---------------------------------------------- */}
+      <Section id="package-builder" tone="sampaguita">
+        <SectionTitle>{c.packageBuilder.title}</SectionTitle>
+        <p className="t-body mt-3 max-w-[65ch] text-gray-600">{c.packageBuilder.intro}</p>
+        {c.packageBuilder.previewNote && (
+          <p className="t-small mt-2 text-gray-600">{c.packageBuilder.previewNote}</p>
         )}
+
+        <PackageBuilder content={c.packageBuilder} />
+
+        <Card className="mt-8">
+          <h3 className="t-h3 text-ink">{c.packageBuilder.about.title}</h3>
+          <p className="t-body mt-3 text-ink">{c.packageBuilder.about.intro}</p>
+          {c.packageBuilder.about.items.map((item, i) => (
+            <p key={`${item.title}-${i}`} className="t-body mt-3 text-ink">
+              <strong>{item.title}</strong> {item.body}
+            </p>
+          ))}
+        </Card>
       </Section>
 
       {/* --- Flexible payments --------------------------------------------- */}
@@ -156,13 +121,7 @@ export default async function Page() {
         <div className="mt-8">
           <PaymentCalculator
             ctaLabel={c.calculator.ctaLabel}
-            membership={[
-              c.pricing.member.pricePrefix,
-              c.pricing.member.price,
-              c.pricing.member.priceSuffix,
-            ]
-              .filter(Boolean)
-              .join(" ")}
+            membership={`${c.packageBuilder.member.price} ${c.packageBuilder.member.priceSuffix}`.trim()}
           />
         </div>
 
