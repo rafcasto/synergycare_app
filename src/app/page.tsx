@@ -77,16 +77,6 @@ export default async function Page() {
         )}
 
         <PackageBuilder content={c.packageBuilder} />
-
-        <Card className="mt-8">
-          <h3 className="t-h3 text-ink">{c.packageBuilder.about.title}</h3>
-          <p className="t-body mt-3 text-ink">{c.packageBuilder.about.intro}</p>
-          {c.packageBuilder.about.items.map((item, i) => (
-            <p key={`${item.title}-${i}`} className="t-body mt-3 text-ink">
-              <strong>{item.title}</strong> {item.body}
-            </p>
-          ))}
-        </Card>
       </Section>
 
       {/* --- Flexible payments --------------------------------------------- */}
@@ -205,6 +195,16 @@ export default async function Page() {
       {/* --- Cross-border healthcare card ---------------------------------- */}
       <Section tone="white">
         <CardSection card={c.card} image={c.cardImage} />
+
+        <Card className="mt-12">
+          <h2 className="t-h3 text-ink">{c.packageBuilder.about.title}</h2>
+          <p className="t-body mt-3 text-ink">{c.packageBuilder.about.intro}</p>
+          {c.packageBuilder.about.items.map((item, i) => (
+            <p key={`${item.title}-${i}`} className="t-body mt-3 text-ink">
+              <strong>{item.title}</strong> {item.body}
+            </p>
+          ))}
+        </Card>
       </Section>
 
       {/* --- FAQ ----------------------------------------------------------- */}

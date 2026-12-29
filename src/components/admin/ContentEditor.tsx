@@ -241,7 +241,7 @@ export default function ContentEditor({
 
               <Text label="Footnote" hint="Only the words change here. The amounts used in the sums are set in code." value={content.packageBuilder.footnote} onChange={(v) => patch("packageBuilder", { footnote: v })} multiline />
 
-              <Group title="What SynergyCare is, and is not">
+              <Group title="What SynergyCare is, and is not (shown below the membership card image)">
                 <Text label="Title" value={content.packageBuilder.about.title} onChange={(v) => patchPackage("about", { title: v })} />
                 <Text label="Intro" value={content.packageBuilder.about.intro} onChange={(v) => patchPackage("about", { intro: v })} multiline />
                 <ListEditor<Pair>
