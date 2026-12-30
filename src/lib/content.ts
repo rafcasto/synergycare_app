@@ -8,6 +8,8 @@
  */
 
 export type Pair = { title: string; body: string };
+/** `logo` is an image path or URL. Blank hides it. */
+export type Partner = Pair & { logo: string };
 export type Faq = { q: string; a: string };
 
 export type SiteContent = {
@@ -27,7 +29,6 @@ export type SiteContent = {
    */
   packageBuilder: {
     title: string;
-    intro: string;
     previewNote: string;
     member: {
       badge: string;
@@ -42,10 +43,23 @@ export type SiteContent = {
       ctaLabel: string;
       disclaimer: string;
     };
-    philHealth: { intro: string; note: string };
-    insurance: { intro: string; note: string };
-    footnote: string;
-    about: { title: string; intro: string; items: Pair[] };
+    insurance: { title: string; checkboxLabel: string; question: string; note: string };
+    network: {
+      title: string;
+      name: string;
+      description: string;
+      jobs: string[];
+      familyTitle: string;
+      familyBody: string;
+    };
+    partners: {
+      title: string;
+      partnersTitle: string;
+      partners: Partner[];
+      paymentsTitle: string;
+      payments: Pair[];
+    };
+    about: { title: string; intro: string; items: Pair[]; note: string };
   };
   calculator: {
     badge: string;
@@ -137,10 +151,8 @@ export const DEFAULT_CONTENT: SiteContent = {
     note: "Works anywhere in the Philippines we can verify quality providers — we'll confirm coverage for your family's location when you register.",
   },
   packageBuilder: {
-    title: "Build your parents' healthcare package",
-    intro:
-      "Start with membership, then add what they need. Everything is shown before you pay.",
-    previewNote: "Preview with example choices. No payment is taken.",
+    title: "Your parents' healthcare package",
+    previewNote: "Preview. No payment is taken.",
     member: {
       badge: "Best for ongoing care",
       name: "Become a member",
@@ -162,18 +174,47 @@ export const DEFAULT_CONTENT: SiteContent = {
       disclaimer:
         "Not insurance. Not affiliated with PhilHealth or any government agency.",
     },
-    philHealth: {
-      intro:
-        "Included in membership: help with records, plus contributions up to ₱500 a month per family. You pay only the amount above that.",
-      note: "Based on the 2026 rate: 5% of declared income, from ₱500 to ₱5,000 a month. PhilHealth decides eligibility and the final amount. SynergyCare is independent and is not affiliated with PhilHealth.",
-    },
     insurance: {
-      intro:
-        "Not included in your membership. It is an optional extra that you pay for separately.",
-      note: "Cover would come from a licensed Philippine insurer, which sets the price, age limits and terms. You pay nothing until you accept its quote. SynergyCare is not an insurer.",
+      title: "Optional: microinsurance or HMO",
+      checkboxLabel: "Request a quote",
+      question: "What are you interested in?",
+      note: "Not included in the price. A licensed Philippine insurer or HMO sets the cost and terms, and you pay only if you accept its quote.",
     },
-    footnote:
-      "Pesos are converted at ₱34 to NZ$1. PhilHealth contributions above the included amount are spread over 26 fortnights. In an emergency, go to the nearest hospital.",
+    network: {
+      title: "How SynergyCare works",
+      name: "SynergyCare",
+      description: "Healthcare management and payment platform",
+      jobs: ["Care coordination", "Payment management", "Health records", "PhilHealth support"],
+      familyTitle: "Your parents in the Philippines",
+      familyBody: "They get the care, and you get the updates and receipts.",
+    },
+    partners: {
+      title: "Who helps care for your parents",
+      partnersTitle: "Our care partners",
+      partners: [
+        {
+          title: "NowServing by SeriousMD",
+          body: "Online and in-clinic doctor bookings, prescriptions and lab requests.",
+          logo: "/partners/nowserving.png",
+        },
+        {
+          title: "Home Health Care, Inc.",
+          body: "Nurses and caregivers who assess what your parents need at home.",
+          logo: "/partners/home-health-care.png",
+        },
+      ],
+      paymentsTitle: "We help with payments for",
+      payments: [
+        {
+          title: "PhilHealth",
+          body: "The national health insurance program. We help you pay contributions and keep records up to date. Not a partner of SynergyCare.",
+        },
+        {
+          title: "Microinsurance or HMO",
+          body: "Optional cover from a licensed Philippine insurer or HMO. We help you arrange payment. Provider to be confirmed.",
+        },
+      ],
+    },
     about: {
       title: "What SynergyCare is, and is not",
       intro:
@@ -181,13 +222,14 @@ export const DEFAULT_CONTENT: SiteContent = {
       items: [
         {
           title: "We are not an insurer or HMO.",
-          body: "Membership and the Care Allowance are not insurance. Any microinsurance is a separate contract between you and a licensed insurer, which decides cover and claims.",
+          body: "Membership and the Care Allowance are not insurance. Any microinsurance or HMO plan is a separate contract between you and a licensed provider, which decides cover and claims.",
         },
         {
           title: "We are not part of any government.",
-          body: "SynergyCare is not affiliated with, endorsed by or acting for PhilHealth or any government agency. PhilHealth contributions are made to PhilHealth, which decides membership and benefits. You can also deal with PhilHealth directly.",
+          body: "SynergyCare is not affiliated with, endorsed by or acting for PhilHealth or any government agency. PhilHealth decides membership, contributions and benefits. You can also deal with PhilHealth directly.",
         },
       ],
+      note: "In an emergency, go to the nearest hospital.",
     },
   },
   calculator: {
