@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
-import type { Faq, Pair, SiteContent } from "@/lib/content";
+import type { Faq, Pair, Partner, SiteContent } from "@/lib/content";
 import { Panel } from "./AdminUI";
 
 type Section = "hero" | "problem" | "how" | "packageBuilder" | "calculator" | "services" | "trust" | "card" | "form" | "faq" | "footer" | "seo";
@@ -12,7 +12,7 @@ const SECTIONS: { id: Section; label: string; blurb: string }[] = [
   { id: "hero", label: "Hero", blurb: "The first thing a visitor reads, including both A/B headlines." },
   { id: "problem", label: "Sounds familiar?", blurb: "The three recognisable moments, and the brand thesis." },
   { id: "how", label: "How it works", blurb: "The three steps and the coverage note." },
-  { id: "packageBuilder", label: "Package builder", blurb: "The membership card, PhilHealth and microinsurance choices, and the fortnightly total." },
+  { id: "packageBuilder", label: "Package builder", blurb: "The membership card, the optional cover quote, how SynergyCare works, and the care partners." },
   { id: "calculator", label: "Flexible payments", blurb: "The payment calculator under the membership card. The membership price it mentions comes from Package builder." },
   { id: "services", label: "Other services", blurb: "Extra services shown under the packages, such as transport and mobility aids." },
   { id: "trust", label: "Why trust us", blurb: "Founder story and how-we-work promises." },
@@ -52,7 +52,7 @@ export default function ContentEditor({
 
   /** The same, for one group inside the package builder. */
   const patchPackage = useCallback(
-    <K extends "member" | "philHealth" | "insurance" | "about">(
+    <K extends "member" | "insurance" | "network" | "partners" | "about">(
       key: K,
       value: Partial<SiteContent["packageBuilder"][K]>
     ) => {
@@ -212,15 +212,14 @@ export default function ContentEditor({
           {section === "packageBuilder" && (
             <Fields>
               <Text label="Section title" value={content.packageBuilder.title} onChange={(v) => patch("packageBuilder", { title: v })} />
-              <Text label="Intro" value={content.packageBuilder.intro} onChange={(v) => patch("packageBuilder", { intro: v })} multiline />
-              <Text label="Small note under the intro" hint="Leave blank to hide it." value={content.packageBuilder.previewNote} onChange={(v) => patch("packageBuilder", { previewNote: v })} />
+              <Text label="Small note under the title" hint="Leave blank to hide it." value={content.packageBuilder.previewNote} onChange={(v) => patch("packageBuilder", { previewNote: v })} />
 
               <Group title="Membership card">
                 <Text label="Badge" hint="Leave blank to hide it." value={content.packageBuilder.member.badge} onChange={(v) => patchPackage("member", { badge: v })} />
                 <Text label="Name" value={content.packageBuilder.member.name} onChange={(v) => patchPackage("member", { name: v })} />
                 <Text label="Description" value={content.packageBuilder.member.description} onChange={(v) => patchPackage("member", { description: v })} multiline />
-                <Text label="Price" hint="e.g. “NZ$45”. The builder reads the number from here to work out the total." value={content.packageBuilder.member.price} onChange={(v) => patchPackage("member", { price: v })} />
-                <Text label="Price suffix" hint="e.g. “/ fortnight”. The builder always totals per fortnight." value={content.packageBuilder.member.priceSuffix} onChange={(v) => patchPackage("member", { priceSuffix: v })} />
+                <Text label="Price" hint="e.g. “NZ$45”. The total on the card uses the number from here." value={content.packageBuilder.member.price} onChange={(v) => patchPackage("member", { price: v })} />
+                <Text label="Price suffix" hint="e.g. “/ fortnight”. The total on the card is always per fortnight." value={content.packageBuilder.member.priceSuffix} onChange={(v) => patchPackage("member", { priceSuffix: v })} />
                 <Text label="Care Allowance label" value={content.packageBuilder.member.allowanceLabel} onChange={(v) => patchPackage("member", { allowanceLabel: v })} />
                 <Text label="Care Allowance" value={content.packageBuilder.member.allowance} onChange={(v) => patchPackage("member", { allowance: v })} />
                 <Text label="Included heading" value={content.packageBuilder.member.includedTitle} onChange={(v) => patchPackage("member", { includedTitle: v })} />
@@ -229,17 +228,52 @@ export default function ContentEditor({
                 <Text label="Disclaimer" hint="Leave blank to hide it." value={content.packageBuilder.member.disclaimer} onChange={(v) => patchPackage("member", { disclaimer: v })} multiline />
               </Group>
 
-              <Group title="PhilHealth">
-                <Text label="Intro" hint="Only the words change here. The amounts used in the sums are set in code." value={content.packageBuilder.philHealth.intro} onChange={(v) => patchPackage("philHealth", { intro: v })} multiline />
-                <Text label="Note" hint="Only the words change here. The amounts used in the sums are set in code." value={content.packageBuilder.philHealth.note} onChange={(v) => patchPackage("philHealth", { note: v })} multiline />
-              </Group>
-
-              <Group title="Microinsurance">
-                <Text label="Intro" value={content.packageBuilder.insurance.intro} onChange={(v) => patchPackage("insurance", { intro: v })} multiline />
+              <Group title="Microinsurance or HMO">
+                <Text label="Heading" value={content.packageBuilder.insurance.title} onChange={(v) => patchPackage("insurance", { title: v })} />
+                <Text label="Checkbox label" value={content.packageBuilder.insurance.checkboxLabel} onChange={(v) => patchPackage("insurance", { checkboxLabel: v })} />
+                <Text label="Question" value={content.packageBuilder.insurance.question} onChange={(v) => patchPackage("insurance", { question: v })} />
                 <Text label="Note" value={content.packageBuilder.insurance.note} onChange={(v) => patchPackage("insurance", { note: v })} multiline />
               </Group>
 
-              <Text label="Footnote" hint="Only the words change here. The amounts used in the sums are set in code." value={content.packageBuilder.footnote} onChange={(v) => patch("packageBuilder", { footnote: v })} multiline />
+              <Group title="How SynergyCare works">
+                <Text label="Title" value={content.packageBuilder.network.title} onChange={(v) => patchPackage("network", { title: v })} />
+                <Text label="Platform name" value={content.packageBuilder.network.name} onChange={(v) => patchPackage("network", { name: v })} />
+                <Text label="Platform description" value={content.packageBuilder.network.description} onChange={(v) => patchPackage("network", { description: v })} />
+                <StringList label="What we do" items={content.packageBuilder.network.jobs} onChange={(jobs) => patchPackage("network", { jobs })} />
+                <Text label="Parents heading" value={content.packageBuilder.network.familyTitle} onChange={(v) => patchPackage("network", { familyTitle: v })} />
+                <Text label="Parents text" value={content.packageBuilder.network.familyBody} onChange={(v) => patchPackage("network", { familyBody: v })} />
+              </Group>
+
+              <Group title="Who helps care for your parents">
+                <Text label="Title" value={content.packageBuilder.partners.title} onChange={(v) => patchPackage("partners", { title: v })} />
+                <Text label="Care partners heading" value={content.packageBuilder.partners.partnersTitle} onChange={(v) => patchPackage("partners", { partnersTitle: v })} />
+                <ListEditor<Partner>
+                  label="Partners"
+                  items={content.packageBuilder.partners.partners}
+                  blank={{ title: "", body: "", logo: "" }}
+                  onChange={(partners) => patchPackage("partners", { partners })}
+                  render={(item, update) => (
+                    <>
+                      <Text label="Name" value={item.title} onChange={(v) => update({ title: v })} />
+                      <Text label="Text" value={item.body} onChange={(v) => update({ body: v })} multiline />
+                      <Text label="Logo" hint="Image path or link. Leave blank to hide it." value={item.logo} onChange={(v) => update({ logo: v })} />
+                    </>
+                  )}
+                />
+                <Text label="Payments heading" value={content.packageBuilder.partners.paymentsTitle} onChange={(v) => patchPackage("partners", { paymentsTitle: v })} />
+                <ListEditor<Pair>
+                  label="Payment items"
+                  items={content.packageBuilder.partners.payments}
+                  blank={{ title: "", body: "" }}
+                  onChange={(payments) => patchPackage("partners", { payments })}
+                  render={(item, update) => (
+                    <>
+                      <Text label="Name" value={item.title} onChange={(v) => update({ title: v })} />
+                      <Text label="Text" value={item.body} onChange={(v) => update({ body: v })} multiline />
+                    </>
+                  )}
+                />
+              </Group>
 
               <Group title="What SynergyCare is, and is not (shown below the membership card image)">
                 <Text label="Title" value={content.packageBuilder.about.title} onChange={(v) => patchPackage("about", { title: v })} />
@@ -256,6 +290,7 @@ export default function ContentEditor({
                     </>
                   )}
                 />
+                <Text label="Closing note" hint="Leave blank to hide it." value={content.packageBuilder.about.note} onChange={(v) => patchPackage("about", { note: v })} />
               </Group>
             </Fields>
           )}

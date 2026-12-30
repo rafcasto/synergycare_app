@@ -4,6 +4,7 @@ import Analytics from "@/components/Analytics";
 import Reveal from "@/components/Reveal";
 import Hero from "@/components/Hero";
 import EoiForm from "@/components/EoiForm";
+import { CareNetwork, CarePartners } from "@/components/CareNetwork";
 import CardSection from "@/components/CardSection";
 import FormattedText from "@/components/FormattedText";
 import PackageBuilder from "@/components/PackageBuilder";
@@ -70,13 +71,20 @@ export default async function Page() {
 
       {/* --- Package builder ---------------------------------------------- */}
       <Section id="package-builder" tone="sampaguita">
-        <SectionTitle>{c.packageBuilder.title}</SectionTitle>
-        <p className="t-body mt-3 max-w-[65ch] text-gray-600">{c.packageBuilder.intro}</p>
-        {c.packageBuilder.previewNote && (
-          <p className="t-small mt-2 text-gray-600">{c.packageBuilder.previewNote}</p>
-        )}
+        <div className="mx-auto grid max-w-[592px] gap-14">
+          <div>
+            <h2 className="t-h2 text-center text-ink">{c.packageBuilder.title}</h2>
+            {c.packageBuilder.previewNote && (
+              <p className="t-small mt-2 text-center text-gray-600">{c.packageBuilder.previewNote}</p>
+            )}
+            <div className="mt-10">
+              <PackageBuilder content={c.packageBuilder} />
+            </div>
+          </div>
 
-        <PackageBuilder content={c.packageBuilder} />
+          <CareNetwork content={c.packageBuilder.network} />
+          <CarePartners content={c.packageBuilder.partners} />
+        </div>
       </Section>
 
       {/* --- Flexible payments --------------------------------------------- */}
@@ -204,6 +212,9 @@ export default async function Page() {
               <strong>{item.title}</strong> {item.body}
             </p>
           ))}
+          {c.packageBuilder.about.note && (
+            <p className="t-body mt-3 text-ink">{c.packageBuilder.about.note}</p>
+          )}
         </Card>
       </Section>
 
