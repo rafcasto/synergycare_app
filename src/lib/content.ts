@@ -152,7 +152,7 @@ export const DEFAULT_CONTENT: SiteContent = {
   },
   packageBuilder: {
     title: "Your parents' healthcare package",
-    previewNote: "Preview. No payment is taken.",
+    previewNote: "",
     member: {
       badge: "Best for ongoing care",
       name: "Become a member",
@@ -211,7 +211,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         },
         {
           title: "Microinsurance or HMO",
-          body: "Optional cover from a licensed Philippine insurer or HMO. We help you arrange payment. Provider to be confirmed.",
+          body: "Optional cover from a licensed Philippine insurer or HMO. We help you arrange payment.",
         },
       ],
     },
